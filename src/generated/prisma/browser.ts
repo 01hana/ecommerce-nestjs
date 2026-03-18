@@ -42,3 +42,13 @@ export type categories = Prisma.categoriesModel
  * 
  */
 export type files = Prisma.filesModel
+/**
+ * Model groups
+ * 
+ */
+export type groups = Prisma.groupsModel
+/**
+ * Model permissions
+ * 
+ */
+export type permissions = Prisma.permissionsModel

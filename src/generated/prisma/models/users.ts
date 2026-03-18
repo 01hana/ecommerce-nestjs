@@ -33,6 +33,7 @@ export type UsersMinAggregateOutputType = {
   name: string | null
   status: boolean | null
   account: string | null
+  deleted_at: Date | null
 }
 
 export type UsersMaxAggregateOutputType = {
@@ -44,6 +45,7 @@ export type UsersMaxAggregateOutputType = {
   name: string | null
   status: boolean | null
   account: string | null
+  deleted_at: Date | null
 }
 
 export type UsersCountAggregateOutputType = {
@@ -53,9 +55,9 @@ export type UsersCountAggregateOutputType = {
   email: number
   hash: number
   name: number
-  groups: number
   status: number
   account: number
+  deleted_at: number
   _all: number
 }
 
@@ -69,6 +71,7 @@ export type UsersMinAggregateInputType = {
   name?: true
   status?: true
   account?: true
+  deleted_at?: true
 }
 
 export type UsersMaxAggregateInputType = {
@@ -80,6 +83,7 @@ export type UsersMaxAggregateInputType = {
   name?: true
   status?: true
   account?: true
+  deleted_at?: true
 }
 
 export type UsersCountAggregateInputType = {
@@ -89,9 +93,9 @@ export type UsersCountAggregateInputType = {
   email?: true
   hash?: true
   name?: true
-  groups?: true
   status?: true
   account?: true
+  deleted_at?: true
   _all?: true
 }
 
@@ -174,9 +178,9 @@ export type UsersGroupByOutputType = {
   email: string
   hash: string
   name: string
-  groups: string[]
   status: boolean
   account: string
+  deleted_at: Date | null
   _count: UsersCountAggregateOutputType | null
   _min: UsersMinAggregateOutputType | null
   _max: UsersMaxAggregateOutputType | null
@@ -207,9 +211,10 @@ export type usersWhereInput = {
   email?: Prisma.StringFilter<"users"> | string
   hash?: Prisma.StringFilter<"users"> | string
   name?: Prisma.StringFilter<"users"> | string
-  groups?: Prisma.StringNullableListFilter<"users">
   status?: Prisma.BoolFilter<"users"> | boolean
   account?: Prisma.StringFilter<"users"> | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  groups?: Prisma.GroupsListRelationFilter
 }
 
 export type usersOrderByWithRelationInput = {
@@ -219,9 +224,10 @@ export type usersOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  groups?: Prisma.SortOrder
   status?: Prisma.SortOrder
   account?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  groups?: Prisma.groupsOrderByRelationAggregateInput
 }
 
 export type usersWhereUniqueInput = Prisma.AtLeast<{
@@ -235,8 +241,9 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   updated_at?: Prisma.DateTimeFilter<"users"> | Date | string
   hash?: Prisma.StringFilter<"users"> | string
   name?: Prisma.StringFilter<"users"> | string
-  groups?: Prisma.StringNullableListFilter<"users">
   status?: Prisma.BoolFilter<"users"> | boolean
+  deleted_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  groups?: Prisma.GroupsListRelationFilter
 }, "id" | "email" | "account">
 
 export type usersOrderByWithAggregationInput = {
@@ -246,9 +253,9 @@ export type usersOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  groups?: Prisma.SortOrder
   status?: Prisma.SortOrder
   account?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.usersCountOrderByAggregateInput
   _max?: Prisma.usersMaxOrderByAggregateInput
   _min?: Prisma.usersMinOrderByAggregateInput
@@ -264,9 +271,9 @@ export type usersScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"users"> | string
   hash?: Prisma.StringWithAggregatesFilter<"users"> | string
   name?: Prisma.StringWithAggregatesFilter<"users"> | string
-  groups?: Prisma.StringNullableListFilter<"users">
   status?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
   account?: Prisma.StringWithAggregatesFilter<"users"> | string
+  deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
 }
 
 export type usersCreateInput = {
@@ -276,9 +283,10 @@ export type usersCreateInput = {
   email: string
   hash: string
   name: string
-  groups?: Prisma.usersCreategroupsInput | string[]
   status?: boolean
   account: string
+  deleted_at?: Date | string | null
+  groups?: Prisma.groupsCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateInput = {
@@ -288,9 +296,10 @@ export type usersUncheckedCreateInput = {
   email: string
   hash: string
   name: string
-  groups?: Prisma.usersCreategroupsInput | string[]
   status?: boolean
   account: string
+  deleted_at?: Date | string | null
+  groups?: Prisma.groupsUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersUpdateInput = {
@@ -300,9 +309,10 @@ export type usersUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  groups?: Prisma.usersUpdategroupsInput | string[]
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   account?: Prisma.StringFieldUpdateOperationsInput | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  groups?: Prisma.groupsUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateInput = {
@@ -312,9 +322,10 @@ export type usersUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  groups?: Prisma.usersUpdategroupsInput | string[]
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   account?: Prisma.StringFieldUpdateOperationsInput | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  groups?: Prisma.groupsUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type usersCreateManyInput = {
@@ -324,9 +335,9 @@ export type usersCreateManyInput = {
   email: string
   hash: string
   name: string
-  groups?: Prisma.usersCreategroupsInput | string[]
   status?: boolean
   account: string
+  deleted_at?: Date | string | null
 }
 
 export type usersUpdateManyMutationInput = {
@@ -336,9 +347,9 @@ export type usersUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  groups?: Prisma.usersUpdategroupsInput | string[]
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   account?: Prisma.StringFieldUpdateOperationsInput | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type usersUncheckedUpdateManyInput = {
@@ -348,9 +359,9 @@ export type usersUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  groups?: Prisma.usersUpdategroupsInput | string[]
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   account?: Prisma.StringFieldUpdateOperationsInput | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type usersCountOrderByAggregateInput = {
@@ -360,9 +371,9 @@ export type usersCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  groups?: Prisma.SortOrder
   status?: Prisma.SortOrder
   account?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type usersMaxOrderByAggregateInput = {
@@ -374,6 +385,7 @@ export type usersMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
   account?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type usersMinOrderByAggregateInput = {
@@ -385,17 +397,186 @@ export type usersMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
   account?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
-export type usersCreategroupsInput = {
-  set: string[]
+export type UsersListRelationFilter = {
+  every?: Prisma.usersWhereInput
+  some?: Prisma.usersWhereInput
+  none?: Prisma.usersWhereInput
 }
 
-export type usersUpdategroupsInput = {
-  set?: string[]
-  push?: string | string[]
+export type usersOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type usersCreateNestedManyWithoutGroupsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutGroupsInput, Prisma.usersUncheckedCreateWithoutGroupsInput> | Prisma.usersCreateWithoutGroupsInput[] | Prisma.usersUncheckedCreateWithoutGroupsInput[]
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutGroupsInput | Prisma.usersCreateOrConnectWithoutGroupsInput[]
+  connect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+}
+
+export type usersUncheckedCreateNestedManyWithoutGroupsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutGroupsInput, Prisma.usersUncheckedCreateWithoutGroupsInput> | Prisma.usersCreateWithoutGroupsInput[] | Prisma.usersUncheckedCreateWithoutGroupsInput[]
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutGroupsInput | Prisma.usersCreateOrConnectWithoutGroupsInput[]
+  connect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+}
+
+export type usersUpdateManyWithoutGroupsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutGroupsInput, Prisma.usersUncheckedCreateWithoutGroupsInput> | Prisma.usersCreateWithoutGroupsInput[] | Prisma.usersUncheckedCreateWithoutGroupsInput[]
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutGroupsInput | Prisma.usersCreateOrConnectWithoutGroupsInput[]
+  upsert?: Prisma.usersUpsertWithWhereUniqueWithoutGroupsInput | Prisma.usersUpsertWithWhereUniqueWithoutGroupsInput[]
+  set?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  disconnect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  delete?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  connect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  update?: Prisma.usersUpdateWithWhereUniqueWithoutGroupsInput | Prisma.usersUpdateWithWhereUniqueWithoutGroupsInput[]
+  updateMany?: Prisma.usersUpdateManyWithWhereWithoutGroupsInput | Prisma.usersUpdateManyWithWhereWithoutGroupsInput[]
+  deleteMany?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
+}
+
+export type usersUncheckedUpdateManyWithoutGroupsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutGroupsInput, Prisma.usersUncheckedCreateWithoutGroupsInput> | Prisma.usersCreateWithoutGroupsInput[] | Prisma.usersUncheckedCreateWithoutGroupsInput[]
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutGroupsInput | Prisma.usersCreateOrConnectWithoutGroupsInput[]
+  upsert?: Prisma.usersUpsertWithWhereUniqueWithoutGroupsInput | Prisma.usersUpsertWithWhereUniqueWithoutGroupsInput[]
+  set?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  disconnect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  delete?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  connect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  update?: Prisma.usersUpdateWithWhereUniqueWithoutGroupsInput | Prisma.usersUpdateWithWhereUniqueWithoutGroupsInput[]
+  updateMany?: Prisma.usersUpdateManyWithWhereWithoutGroupsInput | Prisma.usersUpdateManyWithWhereWithoutGroupsInput[]
+  deleteMany?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
+}
+
+export type usersCreateWithoutGroupsInput = {
+  id?: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  email: string
+  hash: string
+  name: string
+  status?: boolean
+  account: string
+  deleted_at?: Date | string | null
+}
+
+export type usersUncheckedCreateWithoutGroupsInput = {
+  id?: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  email: string
+  hash: string
+  name: string
+  status?: boolean
+  account: string
+  deleted_at?: Date | string | null
+}
+
+export type usersCreateOrConnectWithoutGroupsInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutGroupsInput, Prisma.usersUncheckedCreateWithoutGroupsInput>
+}
+
+export type usersUpsertWithWhereUniqueWithoutGroupsInput = {
+  where: Prisma.usersWhereUniqueInput
+  update: Prisma.XOR<Prisma.usersUpdateWithoutGroupsInput, Prisma.usersUncheckedUpdateWithoutGroupsInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutGroupsInput, Prisma.usersUncheckedCreateWithoutGroupsInput>
+}
+
+export type usersUpdateWithWhereUniqueWithoutGroupsInput = {
+  where: Prisma.usersWhereUniqueInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutGroupsInput, Prisma.usersUncheckedUpdateWithoutGroupsInput>
+}
+
+export type usersUpdateManyWithWhereWithoutGroupsInput = {
+  where: Prisma.usersScalarWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateManyMutationInput, Prisma.usersUncheckedUpdateManyWithoutGroupsInput>
+}
+
+export type usersScalarWhereInput = {
+  AND?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
+  OR?: Prisma.usersScalarWhereInput[]
+  NOT?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
+  id?: Prisma.StringFilter<"users"> | string
+  created_at?: Prisma.DateTimeFilter<"users"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"users"> | Date | string
+  email?: Prisma.StringFilter<"users"> | string
+  hash?: Prisma.StringFilter<"users"> | string
+  name?: Prisma.StringFilter<"users"> | string
+  status?: Prisma.BoolFilter<"users"> | boolean
+  account?: Prisma.StringFilter<"users"> | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+}
+
+export type usersUpdateWithoutGroupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  account?: Prisma.StringFieldUpdateOperationsInput | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type usersUncheckedUpdateWithoutGroupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  account?: Prisma.StringFieldUpdateOperationsInput | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type usersUncheckedUpdateManyWithoutGroupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  account?: Prisma.StringFieldUpdateOperationsInput | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+
+/**
+ * Count Type UsersCountOutputType
+ */
+
+export type UsersCountOutputType = {
+  groups: number
+}
+
+export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  groups?: boolean | UsersCountOutputTypeCountGroupsArgs
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UsersCountOutputType
+   */
+  select?: Prisma.UsersCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.groupsWhereInput
+}
 
 
 export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -405,9 +586,11 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   email?: boolean
   hash?: boolean
   name?: boolean
-  groups?: boolean
   status?: boolean
   account?: boolean
+  deleted_at?: boolean
+  groups?: boolean | Prisma.users$groupsArgs<ExtArgs>
+  _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -417,9 +600,9 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   email?: boolean
   hash?: boolean
   name?: boolean
-  groups?: boolean
   status?: boolean
   account?: boolean
+  deleted_at?: boolean
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -429,9 +612,9 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   email?: boolean
   hash?: boolean
   name?: boolean
-  groups?: boolean
   status?: boolean
   account?: boolean
+  deleted_at?: boolean
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectScalar = {
@@ -441,16 +624,24 @@ export type usersSelectScalar = {
   email?: boolean
   hash?: boolean
   name?: boolean
-  groups?: boolean
   status?: boolean
   account?: boolean
+  deleted_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "created_at" | "updated_at" | "email" | "hash" | "name" | "groups" | "status" | "account", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "created_at" | "updated_at" | "email" | "hash" | "name" | "status" | "account" | "deleted_at", ExtArgs["result"]["users"]>
+export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  groups?: boolean | Prisma.users$groupsArgs<ExtArgs>
+  _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type usersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type usersIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "users"
-  objects: {}
+  objects: {
+    groups: Prisma.$groupsPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     created_at: Date
@@ -458,9 +649,9 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     email: string
     hash: string
     name: string
-    groups: string[]
     status: boolean
     account: string
+    deleted_at: Date | null
   }, ExtArgs["result"]["users"]>
   composites: {}
 }
@@ -855,6 +1046,7 @@ readonly fields: usersFieldRefs;
  */
 export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  groups<T extends Prisma.users$groupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$groupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$groupsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -890,9 +1082,9 @@ export interface usersFieldRefs {
   readonly email: Prisma.FieldRef<"users", 'String'>
   readonly hash: Prisma.FieldRef<"users", 'String'>
   readonly name: Prisma.FieldRef<"users", 'String'>
-  readonly groups: Prisma.FieldRef<"users", 'String[]'>
   readonly status: Prisma.FieldRef<"users", 'Boolean'>
   readonly account: Prisma.FieldRef<"users", 'String'>
+  readonly deleted_at: Prisma.FieldRef<"users", 'DateTime'>
 }
     
 
@@ -909,6 +1101,10 @@ export type usersFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the users
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
   /**
    * Filter, which users to fetch.
    */
@@ -928,6 +1124,10 @@ export type usersFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * Filter, which users to fetch.
    */
   where: Prisma.usersWhereUniqueInput
@@ -945,6 +1145,10 @@ export type usersFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the users
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
   /**
    * Filter, which users to fetch.
    */
@@ -994,6 +1198,10 @@ export type usersFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * Filter, which users to fetch.
    */
   where?: Prisma.usersWhereInput
@@ -1042,6 +1250,10 @@ export type usersFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * Filter, which users to fetch.
    */
   where?: Prisma.usersWhereInput
@@ -1084,6 +1296,10 @@ export type usersCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the users
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
   /**
    * The data needed to create a users.
    */
@@ -1132,6 +1348,10 @@ export type usersUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the users
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
   /**
    * The data needed to update a users.
    */
@@ -1199,6 +1419,10 @@ export type usersUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * The filter to search for the users to update in case it exists.
    */
   where: Prisma.usersWhereUniqueInput
@@ -1225,6 +1449,10 @@ export type usersDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * Filter which users to delete.
    */
   where: Prisma.usersWhereUniqueInput
@@ -1245,6 +1473,30 @@ export type usersDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * users.groups
+ */
+export type users$groupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the groups
+   */
+  select?: Prisma.groupsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the groups
+   */
+  omit?: Prisma.groupsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.groupsInclude<ExtArgs> | null
+  where?: Prisma.groupsWhereInput
+  orderBy?: Prisma.groupsOrderByWithRelationInput | Prisma.groupsOrderByWithRelationInput[]
+  cursor?: Prisma.groupsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupsScalarFieldEnum | Prisma.GroupsScalarFieldEnum[]
+}
+
+/**
  * users without action
  */
 export type usersDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1256,4 +1508,8 @@ export type usersDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the users
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
 }

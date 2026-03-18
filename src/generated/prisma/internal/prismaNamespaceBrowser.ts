@@ -55,7 +55,9 @@ export const ModelName = {
   products: 'products',
   users: 'users',
   categories: 'categories',
-  files: 'files'
+  files: 'files',
+  groups: 'groups',
+  permissions: 'permissions'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -113,9 +115,9 @@ export const UsersScalarFieldEnum = {
   email: 'email',
   hash: 'hash',
   name: 'name',
-  groups: 'groups',
   status: 'status',
-  account: 'account'
+  account: 'account',
+  deleted_at: 'deleted_at'
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
@@ -142,6 +144,30 @@ export const FilesScalarFieldEnum = {
 } as const
 
 export type FilesScalarFieldEnum = (typeof FilesScalarFieldEnum)[keyof typeof FilesScalarFieldEnum]
+
+
+export const GroupsScalarFieldEnum = {
+  id: 'id',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  name: 'name',
+  description: 'description',
+  sort: 'sort',
+  status: 'status'
+} as const
+
+export type GroupsScalarFieldEnum = (typeof GroupsScalarFieldEnum)[keyof typeof GroupsScalarFieldEnum]
+
+
+export const PermissionsScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  action: 'action',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PermissionsScalarFieldEnum = (typeof PermissionsScalarFieldEnum)[keyof typeof PermissionsScalarFieldEnum]
 
 
 export const SortOrder = {

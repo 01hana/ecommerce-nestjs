@@ -38,15 +38,16 @@ model products {
 }
 
 model users {
-  id         String   @id @default(uuid())
-  created_at DateTime @default(now())
-  updated_at DateTime @updatedAt
-  email      String   @unique
+  id         String    @id @default(uuid())
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  email      String    @unique
   hash       String
   name       String
-  groups     String[]
-  status     Boolean  @default(true)
-  account    String   @unique
+  status     Boolean   @default(true)
+  account    String    @unique
+  deleted_at DateTime?
+  groups     groups[]  @relation("GroupToUser")
 }
 
 model categories {
@@ -65,4 +66,27 @@ model files {
   mimetype    String
   description String?
   created_at  DateTime @default(now())
+}
+
+model groups {
+  id          Int           @id @default(autoincrement())
+  created_at  DateTime      @default(now())
+  updated_at  DateTime
+  name        String        @unique
+  description String?
+  sort        Int           @default(0)
+  status      Boolean       @default(true)
+  permissions permissions[] @relation("GroupToPermission")
+  users       users[]       @relation("GroupToUser")
+}
+
+model permissions {
+  id         Int      @id @default(autoincrement())
+  subject    String
+  action     String
+  created_at DateTime @default(now())
+  updated_at DateTime
+  groups     groups[] @relation("GroupToPermission")
+
+  @@unique([subject, action])
 }

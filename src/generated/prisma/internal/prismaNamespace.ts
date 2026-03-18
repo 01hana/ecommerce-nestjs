@@ -388,7 +388,9 @@ export const ModelName = {
   products: 'products',
   users: 'users',
   categories: 'categories',
-  files: 'files'
+  files: 'files',
+  groups: 'groups',
+  permissions: 'permissions'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -404,7 +406,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "customer" | "products" | "users" | "categories" | "files"
+    modelProps: "customer" | "products" | "users" | "categories" | "files" | "groups" | "permissions"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -778,6 +780,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    groups: {
+      payload: Prisma.$groupsPayload<ExtArgs>
+      fields: Prisma.groupsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.groupsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.groupsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload>
+        }
+        findFirst: {
+          args: Prisma.groupsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.groupsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload>
+        }
+        findMany: {
+          args: Prisma.groupsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload>[]
+        }
+        create: {
+          args: Prisma.groupsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload>
+        }
+        createMany: {
+          args: Prisma.groupsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.groupsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload>[]
+        }
+        delete: {
+          args: Prisma.groupsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload>
+        }
+        update: {
+          args: Prisma.groupsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload>
+        }
+        deleteMany: {
+          args: Prisma.groupsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.groupsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.groupsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload>[]
+        }
+        upsert: {
+          args: Prisma.groupsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$groupsPayload>
+        }
+        aggregate: {
+          args: Prisma.GroupsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGroups>
+        }
+        groupBy: {
+          args: Prisma.groupsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GroupsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.groupsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GroupsCountAggregateOutputType> | number
+        }
+      }
+    }
+    permissions: {
+      payload: Prisma.$permissionsPayload<ExtArgs>
+      fields: Prisma.permissionsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.permissionsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.permissionsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload>
+        }
+        findFirst: {
+          args: Prisma.permissionsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.permissionsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload>
+        }
+        findMany: {
+          args: Prisma.permissionsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload>[]
+        }
+        create: {
+          args: Prisma.permissionsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload>
+        }
+        createMany: {
+          args: Prisma.permissionsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.permissionsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload>[]
+        }
+        delete: {
+          args: Prisma.permissionsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload>
+        }
+        update: {
+          args: Prisma.permissionsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload>
+        }
+        deleteMany: {
+          args: Prisma.permissionsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.permissionsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.permissionsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload>[]
+        }
+        upsert: {
+          args: Prisma.permissionsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permissionsPayload>
+        }
+        aggregate: {
+          args: Prisma.PermissionsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePermissions>
+        }
+        groupBy: {
+          args: Prisma.permissionsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PermissionsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.permissionsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PermissionsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -856,9 +1006,9 @@ export const UsersScalarFieldEnum = {
   email: 'email',
   hash: 'hash',
   name: 'name',
-  groups: 'groups',
   status: 'status',
-  account: 'account'
+  account: 'account',
+  deleted_at: 'deleted_at'
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
@@ -885,6 +1035,30 @@ export const FilesScalarFieldEnum = {
 } as const
 
 export type FilesScalarFieldEnum = (typeof FilesScalarFieldEnum)[keyof typeof FilesScalarFieldEnum]
+
+
+export const GroupsScalarFieldEnum = {
+  id: 'id',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  name: 'name',
+  description: 'description',
+  sort: 'sort',
+  status: 'status'
+} as const
+
+export type GroupsScalarFieldEnum = (typeof GroupsScalarFieldEnum)[keyof typeof GroupsScalarFieldEnum]
+
+
+export const PermissionsScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  action: 'action',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PermissionsScalarFieldEnum = (typeof PermissionsScalarFieldEnum)[keyof typeof PermissionsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1079,6 +1253,8 @@ export type GlobalOmitConfig = {
   users?: Prisma.usersOmit
   categories?: Prisma.categoriesOmit
   files?: Prisma.filesOmit
+  groups?: Prisma.groupsOmit
+  permissions?: Prisma.permissionsOmit
 }
 
 /* Types for Logging */

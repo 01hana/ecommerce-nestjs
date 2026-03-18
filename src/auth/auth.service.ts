@@ -60,9 +60,16 @@ export class AuthService {
     }
   }
 
-  async signToken(user: any): Promise<{ access_token: string }> {
+  async signToken(user: any): Promise<{
+    access_token: string;
+    user: {
+      id: string;
+      name: string;
+      email: string;
+    };
+  }> {
     const payload = {
-      uuid: user.id,
+      id: user.id,
       name: user.name,
       email: user.email,
       mobile: user.mobile,
@@ -76,6 +83,11 @@ export class AuthService {
 
     return {
       access_token: token,
+      user: {
+        id: payload.id,
+        name: payload.name,
+        email: payload.email,
+      },
     };
   }
 }
