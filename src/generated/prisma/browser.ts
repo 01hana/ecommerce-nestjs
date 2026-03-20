@@ -52,3 +52,8 @@ export type groups = Prisma.groupsModel
  * 
  */
 export type permissions = Prisma.permissionsModel
+/**
+ * Model orders
+ * 
+ */
+export type orders = Prisma.ordersModel

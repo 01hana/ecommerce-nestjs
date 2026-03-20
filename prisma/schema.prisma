@@ -90,3 +90,27 @@ model permissions {
 
   @@unique([subject, action])
 }
+
+model orders {
+  id               String    @id @default(uuid())
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+  deleted_at       DateTime?
+
+  order_status     String    @default("pending")
+  payment_status   String    @default("unpaid")
+  delivery_status  String    @default("undelivered")
+
+  order_number     String    @unique
+  items            Json
+  total_price      Float
+
+  payment_method   String
+  delivery_method  String
+
+  memo             String?
+  customer         String
+  email            String
+  mobile           String
+  shipping_address String
+}
